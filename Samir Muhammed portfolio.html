@@ -1,0 +1,588 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Samir Muhammed portfolio</title>
+<meta name="claude:search" content="Bilingual (English and Arabic) personal portfolio website for an e-commerce and logistics operations manager. Shows sales growth results, a career timeline from customer service to regional operations, skills and contact links. Light, clean layout; also known as a personal site or online CV.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one calm column. Big result numbers first, then the career as a shipment tracking log (origin → current). */
+:root{
+  --bg:#F5F6F3; --surface:#FFFFFF; --ink:#14201B; --muted:#55625B; --line:#DDE2DC;
+  --accent:#0E5C4A; --accent-ink:#FFFFFF; --tint:#E6F0EA;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1512; --surface:#151E1A; --ink:#EAF0EC; --muted:#9AA8A0; --line:#26332D;
+    --accent:#5CC9A7; --accent-ink:#0E1512; --tint:#17251F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1512; --surface:#151E1A; --ink:#EAF0EC; --muted:#9AA8A0; --line:#26332D;
+  --accent:#5CC9A7; --accent-ink:#0E1512; --tint:#17251F; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Manrope',system-ui,sans-serif;line-height:1.85}
+html[lang="ar"] .mono{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;text-transform:none}
+[data-lang="en"] .ar{display:none!important}
+[data-lang="ar"] .en{display:none!important}
+a{color:inherit}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:.8rem;letter-spacing:.02em}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:.9rem;border-radius:999px;padding:9px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:48px 56px}
+.hero h1{font-size:clamp(2.1rem,6.4vw,4.1rem);line-height:1.08;font-weight:800;letter-spacing:-.03em;max-width:16ch}
+html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.3;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.08rem;margin:24px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:36px}
+
+/* impact */
+section{padding-block:56px;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(1.5rem,3.6vw,2.1rem);letter-spacing:-.02em;font-weight:700}
+html[lang="ar"] .sec-head h2{letter-spacing:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;min-width:0}
+.stat b{display:block;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;letter-spacing:-.04em;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:12px;color:var(--muted);font-size:.95rem}
+.stat.lead{background:var(--accent);border-color:var(--accent)}
+.stat.lead b,.stat.lead span{color:var(--accent-ink)}
+.stat.lead span{opacity:.85}
+.note{margin-top:14px}
+
+/* what I do */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+.card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* timeline */
+.log{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.ev{position:relative;padding-inline-start:28px;padding-block-end:36px}
+.ev:last-child{padding-block-end:0}
+.ev::before{content:"";position:absolute;inset-inline-start:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.ev.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--tint)}
+.ev header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ev h3{font-size:1.1rem;font-weight:700}
+.ev .co{color:var(--muted);font-weight:500}
+.chip{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--accent);font-weight:500}
+html[lang="ar"] .chip{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;text-transform:none;font-size:.75rem}
+.ev ul{margin:12px 0 0;padding-inline-start:18px;color:var(--muted);font-size:.97rem}
+.ev li{margin-block:4px}
+.ev li::marker{color:var(--line)}
+
+/* skills */
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr;gap:32px}
+.edu b{display:block;font-size:1.05rem}
+.edu span{color:var(--muted)}
+
+/* contact */
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:36px 24px}
+.contact h2{font-size:clamp(1.6rem,4.4vw,2.6rem);letter-spacing:-.025em;font-weight:800;max-width:20ch}
+html[lang="ar"] .contact h2{letter-spacing:0;line-height:1.4}
+.contact p{margin:12px 0 0;opacity:.85;max-width:50ch}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.contact .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.contact .btn.ghost{background:transparent;color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent-ink) 50%,transparent)}
+.email{margin-top:20px;font-family:var(--font-mono);font-size:.95rem;word-break:break-all;user-select:all;direction:ltr;unicode-bidi:plaintext}
+footer{padding-block:32px 40px}
+
+
+
+.stat b.sm{font-size:clamp(1.5rem,4.6vw,2.2rem);letter-spacing:-.03em;white-space:nowrap}
+.cmps{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.legend{display:flex;align-items:center;gap:8px}
+.legend .k{width:12px;height:12px;border-radius:3px;display:inline-block;margin-left:8px}
+.legend .k:first-child{margin-left:0}
+.k.before,.bar.before{background:var(--line)}
+.k.after,.bar.after{background:var(--accent)}
+.cl{font-size:.95rem;margin-bottom:6px}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bar{height:24px;border-radius:6px;min-width:36px;display:flex;align-items:center;justify-content:flex-end;padding-inline:8px;font-family:var(--font-mono);font-size:.78rem;font-variant-numeric:tabular-nums}
+.bar.before{color:var(--ink)}
+.bar.after{color:var(--accent-ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* case studies */
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.cases{display:flex;flex-direction:column;gap:10px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.case summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px}
+.case summary::-webkit-details-marker{display:none}
+.case summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}
+.cn{color:var(--accent)}
+.ct{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ct b{font-size:1.05rem;font-weight:700;text-wrap:balance}
+.ct .mono{text-transform:none;letter-spacing:0;font-size:.8rem}
+.plus{width:14px;height:14px;position:relative;flex:none}
+.plus::before,.plus::after{content:"";position:absolute;background:var(--muted);inset:6px 0 auto 0;height:2px}
+.plus::after{transform:rotate(90deg);transition:transform .2s}
+.case[open] .plus::after{transform:rotate(0)}
+.cb{padding:0 20px 22px;border-top:1px solid var(--line)}
+.cb h4{margin:22px 0 8px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+html[lang="ar"] .cb h4{letter-spacing:0;text-transform:none;font-size:.85rem}
+.cb p{margin:0}
+.cols{display:grid;grid-template-columns:1fr;gap:0 28px}
+.sol{margin:0;padding-inline-start:20px}
+.sol li{margin-block:5px}
+.nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.n{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:2px 14px;align-items:baseline;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.n b{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n .lbl{color:var(--muted);font-size:.92rem}
+.n .kind{grid-column:1/-1;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .n .kind{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;text-transform:none;font-size:.75rem}
+.n.scope b{color:var(--ink)}
+.n.target b,.n.rule b{color:var(--accent)}
+.n.scenario{border-style:dashed}
+.n.scenario b{color:var(--muted)}
+.n.reported b{color:var(--ink)}
+@media (min-width:720px){
+  .cols{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:720px){
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:2fr 1fr}
+  .contact{padding:56px 48px}
+  .hero{padding-block:80px 88px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="#top"><span class="mark">SM</span><span>Samir Muhammed</span></a>
+    <div class="actions">
+      <button class="btn" id="lang" type="button" aria-label="Switch language"><span class="en">العربية</span><span class="ar">English</span></button>
+      <a class="btn primary" href="#contact"><span class="en">Contact</span><span class="ar">تواصل معي</span></a>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="mono">
+      <span class="en">E-Commerce Transformation · AI Automation</span>
+      <span class="ar">تحويل التجارة الإلكترونية · الأتمتة بالذكاء الاصطناعي</span>
+    </div>
+    <h1 style="margin-top:20px">
+      <span class="en">Operations that <em>sell more</em> and deliver on time.</span>
+      <span class="ar">عمليات تحقق <em>مبيعات أكبر</em> وتوصيل في موعده.</span>
+    </h1>
+    <p>
+      <span class="en">I lead e-commerce at Salam Shopping Center and Twenty Three, across Egypt, KSA and UAE. I scaled monthly orders from 400 to 2,000+ and built the operating systems behind it, using AI to build them faster and measure them better. I started in customer service in 2012 and worked through logistics and last mile.</span>
+      <span class="ar">أقود التجارة الإلكترونية في سلام شوبينج سنتر وTwenty Three، في مصر والسعودية والإمارات. رفعت الطلبات الشهرية من 400 إلى أكثر من 2,000 وبنيت أنظمة التشغيل خلف ذلك، مستخدمًا الذكاء الاصطناعي لبنائها أسرع وقياسها أفضل. بدأت في خدمة العملاء عام 2012 ثم عملت في اللوجستيات والميل الأخير.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#impact"><span class="en">See the impact</span><span class="ar">شاهد النتائج</span></a>
+      <a class="btn" href="#cases"><span class="en">Case studies</span><span class="ar">دراسات الحالة</span></a>
+      <a class="btn" href="#career"><span class="en">Career timeline</span><span class="ar">المسار المهني</span></a>
+    </div>
+    <div class="meta mono">
+      <span class="en">Cairo, Egypt</span><span class="ar">القاهرة، مصر</span>
+      <span class="en">Salam Shopping Center · since Sep 2024</span><span class="ar">سلام شوبينج سنتر · منذ سبتمبر 2024</span>
+    </div>
+  </header>
+
+  <section id="impact">
+    <div class="sec-head">
+      <div class="mono"><span class="en">Results</span><span class="ar">النتائج</span></div>
+      <h2><span class="en">Before and after, at Salam Shopping Center and Twenty Three</span><span class="ar">قبل وبعد، في سلام شوبينج سنتر وTwenty Three</span></h2>
+    </div>
+    <div class="stats">
+      <div class="stat lead"><b dir="ltr">5×</b><span><span class="en">Monthly orders, from 400 to 2,000+</span><span class="ar">الطلبات الشهرية، من 400 إلى أكثر من 2,000</span></span></div>
+      <div class="stat"><b dir="ltr">EGP 2M+</b><span><span class="en">Sales in a peak month, about EGP 1.3M monthly average across the 2 brands</span><span class="ar">مبيعات في شهر الذروة، ومتوسط شهري نحو 1.3 مليون جنيه للعلامتين</span></span></div>
+      <div class="stat"><b class="sm" dir="ltr">60% → 5%</b><span><span class="en">Order cancellations, 91.7% lower</span><span class="ar">إلغاء الطلبات، انخفاض 91.7%</span></span></div>
+      <div class="stat"><b class="sm" dir="ltr">45% → 12%</b><span><span class="en">Return rate, 73.3% lower</span><span class="ar">معدل المرتجعات، انخفاض 73.3%</span></span></div>
+    </div>
+    <div class="cmps">
+      <div class="legend mono" dir="ltr"><span class="k before"></span><span class="en">Before</span><span class="ar">قبل</span><span class="k after"></span><span class="en">After</span><span class="ar">بعد</span></div>
+      <div class="cmp"><div class="cl"><span class="en">Monthly orders</span><span class="ar">الطلبات الشهرية</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:20.0%"><span>400</span></div>
+          <div class="bar after" style="width:100.0%"><span>2,000+</span></div>
+        </div></div>
+      <div class="cmp"><div class="cl"><span class="en">Delivered order rate</span><span class="ar">معدل الطلبات المسلَّمة</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:76.5%"><span>65%</span></div>
+          <div class="bar after" style="width:100.0%"><span>85%</span></div>
+        </div></div>
+      <div class="cmp"><div class="cl"><span class="en">Cancellation rate</span><span class="ar">معدل الإلغاء</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:100.0%"><span>60%</span></div>
+          <div class="bar after" style="width:8.3%"><span>5%</span></div>
+        </div></div>
+      <div class="cmp"><div class="cl"><span class="en">Return rate</span><span class="ar">معدل المرتجعات</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:100.0%"><span>45%</span></div>
+          <div class="bar after" style="width:26.7%"><span>12%</span></div>
+        </div></div>
+      <div class="cmp"><div class="cl"><span class="en">Refund and exchange rate</span><span class="ar">معدل الاسترداد والاستبدال</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:100.0%"><span>10%</span></div>
+          <div class="bar after" style="width:10.0%"><span>1%</span></div>
+        </div></div>
+      <div class="cmp"><div class="cl"><span class="en">Overall operational performance</span><span class="ar">الأداء التشغيلي العام</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:58.8%"><span>40%</span></div>
+          <div class="bar after" style="width:100.0%"><span>68%</span></div>
+        </div></div>
+      <div class="cmp"><div class="cl"><span class="en">Peak daily fulfillment, orders ready to ship</span><span class="ar">أقصى تجهيز يومي، طلبات جاهزة للشحن</span></div>
+        <div class="bars" dir="ltr">
+          <div class="bar before" style="width:11.7%"><span>35</span></div>
+          <div class="bar after" style="width:100.0%"><span>300+</span></div>
+        </div></div>
+    </div>
+    <p class="note mono" style="text-transform:none;letter-spacing:0;font-size:.85rem"><span class="en">Figures are before and after results reported by me from the e-commerce operation. Order delays stayed below 2%, mostly from sourcing products in branches outside Cairo.</span><span class="ar">الأرقام نتائج قبل وبعد مُبلَّغ بها مني من تشغيل التجارة الإلكترونية. ظلت تأخيرات الطلبات أقل من 2%، ومعظمها بسبب توفير المنتجات من فروع خارج القاهرة.</span></p>
+  </section>
+
+  <section id="cases">
+    <div class="sec-head">
+      <div class="mono"><span class="en">Case studies</span><span class="ar">دراسات حالة</span></div>
+      <h2><span class="en">Ten projects, from stock rules to company-wide standards</span><span class="ar">عشرة مشروعات، من قواعد المخزون إلى معايير الشركة كلها</span></h2>
+      <p class="lede"><span class="en">Every number is labeled. A designed target or a planning scenario is a plan I wrote, not a result the business has reached.</span><span class="ar">كل رقم موسوم بنوعه. المستهدف المصمَّم والسيناريو التخطيطي خطة كتبتها، وليسا نتيجة حققها النشاط فعلًا.</span></p>
+    </div>
+    <div class="cases">
+      <details class="case" open>
+        <summary><span class="cn mono" dir="ltr">01</span><span class="ct"><b><span class="en">Omnichannel E-Commerce Transformation</span><span class="ar">تحويل التجارة الإلكترونية إلى منظومة Omnichannel</span></b><span class="mono"><span class="en">Business operations · Process design · Omnichannel fulfillment</span><span class="ar">عمليات الأعمال · تصميم العمليات · Omnichannel</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">E-commerce ran apart from the branches. Nobody clearly owned each stage of an order, and online orders relied on a central stock that was not set aside for e-commerce.</span><span class="ar">التجارة الإلكترونية كانت تعمل بمعزل عن الفروع، ولم يكن لكل مرحلة من الطلب مسؤول واضح، وكانت الطلبات تعتمد على مخزون مركزي غير مخصص للتجارة الإلكترونية.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I designed the e-commerce operating model for 2 brands, Salam and Twenty Three, selling in Egypt, KSA and UAE.</span><span class="ar">صممت منظومة تشغيل التجارة الإلكترونية لعلامتين تجاريتين: سلام وTwenty Three، تبيعان في مصر والسعودية والإمارات.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">The full order lifecycle, from confirmation to delivery and after-sales.</span><span class="ar">دورة حياة الطلب كاملة، من التأكيد حتى التسليم وخدمة ما بعد البيع.</span></li><li><span class="en">One workflow shared by both brands.</span><span class="ar">Workflow موحد للعلامتين.</span></li><li><span class="en">Website orders linked to the stock of 11 branches in Egypt.</span><span class="ar">ربط طلبات الموقع بمخزون 11 فرعًا في مصر.</span></li><li><span class="en">A rule for products that are not available at a branch.</span><span class="ar">قاعدة للتعامل مع المنتجات غير المتوفرة في الفرع.</span></li><li><span class="en">Clear owners for each stage, with delays and errors measured.</span><span class="ar">مسؤول واضح لكل مرحلة مع قياس التأخير والأخطاء.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">Omnichannel fulfillment</span><span class="tag">Workflow design</span><span class="tag">SOPs</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">Orders are fulfilled from branch inventory instead of a separate e-commerce warehouse, across 2 fashion brands.</span><span class="ar">تلبية الطلبات من مخزون الفروع بدل مستودع منفصل للتجارة الإلكترونية.</span></p>
+          <h4><span class="en">Numbers</span><span class="ar">الأرقام</span></h4><ul class="nums"><li class="n scope"><b dir="ltr">11</b><span class="lbl"><span class="en">Egypt retail branches used for fulfillment (9 Salam + 2 Twenty Three)</span><span class="ar">فرعًا في مصر تُستخدم للتجهيز (9 سلام + 2 Twenty Three)</span></span><span class="kind"><span class="en">Scope</span><span class="ar">النطاق</span></span></li><li class="n scope"><b dir="ltr">~6 yrs</b><span class="lbl"><span class="en">Salam online operating history</span><span class="ar">تاريخ تشغيل سلام أونلاين</span></span><span class="kind"><span class="en">Scope</span><span class="ar">النطاق</span></span></li><li class="n scope"><b dir="ltr">2023</b><span class="lbl"><span class="en">Twenty Three launch year</span><span class="ar">سنة إطلاق Twenty Three</span></span><span class="kind"><span class="en">Scope</span><span class="ar">النطاق</span></span></li></ul>
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">02</span><span class="ct"><b><span class="en">Intelligent Inventory Allocation System</span><span class="ar">نظام ذكي لتخصيص المخزون</span></b><span class="mono"><span class="en">Inventory management · Allocation logic · Business rules</span><span class="ar">إدارة المخزون · منطق التخصيص · قواعد العمل</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">The same SKU was wanted by several orders at once, and stock showing at a branch could not be promised to every one of them.</span><span class="ar">نفس الـ SKU كان مطلوبًا في أكثر من طلب في وقت واحد، والمتاح في الفرع لا يمكن وعد كل الطلبات به.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I designed the allocation logic and the business rules behind it.</span><span class="ar">صممت منطق التخصيص وقواعد العمل التي يقوم عليها.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">Stock is allocated by SKU, order priority and order time, oldest order first.</span><span class="ar">تخصيص المخزون حسب الـ SKU وأولوية الطلب وتوقيته، والأقدم أولًا.</span></li><li><span class="en">No double reservation of the same piece.</span><span class="ar">منع الحجز المزدوج لنفس القطعة.</span></li><li><span class="en">A "Partially available" status when the full quantity is not there.</span><span class="ar">حالة "متاح جزئيًا" عند عدم توفر الكمية كاملة.</span></li><li><span class="en">Re-allocation for orders that have not reached branch request or packing, keeping confirmed reservations.</span><span class="ar">إعادة التخصيص للطلبات التي لم تصل لمرحلة طلب الفرع أو التجهيز، مع الحفاظ على الحجوزات المؤكدة.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">Allocation logic</span><span class="tag">Business rules</span><span class="tag">Google Sheets</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">Stock allocation moved from a manual decision to rules that can be applied and automated.</span><span class="ar">تحويل توزيع المخزون من قرار يدوي إلى قواعد قابلة للتطبيق والأتمتة.</span></p>
+          
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">03</span><span class="ct"><b><span class="en">E-Commerce KPI & Performance Framework</span><span class="ar">إطار KPI وقياس الأداء للتجارة الإلكترونية</span></b><span class="mono"><span class="en">Performance management · Analytics · Accountability</span><span class="ar">إدارة الأداء · التحليل · المساءلة</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">There was no way to measure each employee and each stage of the order against a target.</span><span class="ar">لم تكن هناك طريقة لقياس أداء كل موظف وكل مرحلة من الطلب مقابل مستهدف.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I built the KPI structure and the review process.</span><span class="ar">بنيت هيكل مؤشرات الأداء وآلية المراجعة.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">KPIs for customer service, operations and last mile.</span><span class="ar">مؤشرات أداء لخدمة العملاء والعمليات والميل الأخير.</span></li><li><span class="en">Confirmation rate and success rate, plus delays, missing items and wrong shipping information.</span><span class="ar">معدل التأكيد ومعدل النجاح، مع التأخير والمنتجات الناقصة وبيانات الشحن الخاطئة.</span></li><li><span class="en">Scoring split 70% individual and 30% team.</span><span class="ar">تقييم 70% فردي و30% للفريق.</span></li><li><span class="en">Every delay assigned to an owner: employee, branch, courier, stock or system.</span><span class="ar">كل تأخير يُنسب لمسؤول: موظف أو فرع أو مندوب أو مخزون أو نظام.</span></li><li><span class="en">Review, escalation and accountability steps.</span><span class="ar">خطوات للمراجعة والتصعيد والمساءلة.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">KPI design</span><span class="tag">Dashboards</span><span class="tag">Google Sheets</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">Performance can be traced to a person, a branch or a system, not just reported as a total.</span><span class="ar">يمكن ربط الأداء بشخص أو فرع أو نظام بدل الاكتفاء برقم إجمالي.</span></p>
+          <h4><span class="en">Numbers</span><span class="ar">الأرقام</span></h4><ul class="nums"><li class="n target"><b dir="ltr">85%</b><span class="lbl"><span class="en">Confirmation rate</span><span class="ar">معدل التأكيد</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">85%</b><span class="lbl"><span class="en">Processing achievement</span><span class="ar">تحقيق معدل المعالجة</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">1 hour</b><span class="lbl"><span class="en">Near-branch SLA</span><span class="ar">SLA للفرع القريب</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">20 hours</b><span class="lbl"><span class="en">Away-branch SLA</span><span class="ar">SLA للفرع البعيد</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">0%</b><span class="lbl"><span class="en">Missing items</span><span class="ar">منتجات ناقصة</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">0%</b><span class="lbl"><span class="en">Wrong shipping information</span><span class="ar">بيانات شحن خاطئة</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">99.5%+</b><span class="lbl"><span class="en">Return policy compliance</span><span class="ar">الالتزام بسياسة الاسترجاع</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li></ul>
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">04</span><span class="ct"><b><span class="en">Last-Mile & After-Sales Operating Model</span><span class="ar">نموذج تشغيل الميل الأخير وخدمة ما بعد البيع</span></b><span class="mono"><span class="en">Last mile · Courier management · Returns and refunds</span><span class="ar">الميل الأخير · إدارة شركات الشحن · المرتجعات والاسترداد</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">Courier management and after-sales needed their own structure instead of sitting inside daily order handling.</span><span class="ar">إدارة شركات الشحن وخدمة ما بعد البيع كانت تحتاج هيكلًا مستقلًا بدل أن تكون جزءًا من التشغيل اليومي.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I designed the team structure, the workflows and the reporting.</span><span class="ar">صممت هيكل الفريق وسير العمل والتقارير.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">AI-assisted courier allocation and shipping order creation.</span><span class="ar">تخصيص شركات الشحن بمساعدة AI وإنشاء أوامر الشحن.</span></li><li><span class="en">Validation after every delivery attempt.</span><span class="ar">مراجعة بعد كل محاولة تسليم.</span></li><li><span class="en">Return collection, courier pickup, exchange and refund workflows.</span><span class="ar">تجميع المرتجعات واستلامها من المندوب، وسير عمل الاستبدال والاسترداد.</span></li><li><span class="en">Branch-to-customer exchange requests and the customer refund transfer process.</span><span class="ar">طلبات الاستبدال من الفرع للعميل وعملية تحويل المبلغ المسترد.</span></li><li><span class="en">SLA and escalation management.</span><span class="ar">إدارة الـ SLA والتصعيد.</span></li><li><span class="en">A report sent twice a day: sales and returns, cancellations, refunds and exchanges, confirmation rate, success rate.</span><span class="ar">تقرير مرتين يوميًا: المبيعات والمرتجعات، الإلغاءات، الاسترداد والاستبدال، معدل التأكيد، معدل النجاح.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">Courier allocation</span><span class="tag">SLA management</span><span class="tag">Daily reporting</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">One small team owns the whole route from delivery attempt to refund.</span><span class="ar">فريق صغير مسؤول عن المسار كله من محاولة التسليم حتى الاسترداد.</span></p>
+          <h4><span class="en">Numbers</span><span class="ar">الأرقام</span></h4><ul class="nums"><li class="n target"><b dir="ltr">2</b><span class="lbl"><span class="en">Team size: 1 manager + 1 specialist</span><span class="ar">حجم الفريق: مدير + أخصائي</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li><li class="n target"><b dir="ltr">10 AM – 7 PM</b><span class="lbl"><span class="en">Operating hours</span><span class="ar">ساعات التشغيل</span></span><span class="kind"><span class="en">Designed target</span><span class="ar">مستهدف صممته</span></span></li></ul>
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">05</span><span class="ct"><b><span class="en">Peak Season & White Friday Capacity Planning</span><span class="ar">تخطيط الطاقة التشغيلية لموسم الذروة والـ White Friday</span></b><span class="mono"><span class="en">Demand planning · Workforce planning · Fulfillment capacity</span><span class="ar">تخطيط الطلب · تخطيط القوى العاملة · طاقة التجهيز</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">Peak days push far more orders through a branch-based flow than it was built for.</span><span class="ar">أيام الذروة تمرر طلبات أكثر بكثير مما صُمم له التشغيل المعتمد على الفروع.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I planned capacity, shifts and storage for peak days.</span><span class="ar">خططت الطاقة والورديات والتخزين لأيام الذروة.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">Workforce capacity planning and shift scheduling.</span><span class="ar">تخطيط طاقة العمالة وجدولة الورديات.</span></li><li><span class="en">Branch collection schedule and courier pickup coordination.</span><span class="ar">جدول تجميع الطلبات من الفروع وتنسيق استلام المناديب.</span></li><li><span class="en">Storage requirements and workload distribution across the peak.</span><span class="ar">متطلبات التخزين وتوزيع العمل خلال الذروة.</span></li><li><span class="en">Daily and intraday reporting.</span><span class="ar">تقارير يومية ولحظية خلال اليوم.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">Capacity planning</span><span class="tag">Shift scheduling</span><span class="tag">Reporting</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">Peak-day fulfillment grew from 35 to 300+ orders ready to ship, with delays kept below 2%. Storage figures are planning estimates.</span><span class="ar">ارتفع التجهيز في أيام الذروة من 35 إلى أكثر من 300 طلب جاهز للشحن، مع إبقاء التأخير أقل من 2%. أرقام التخزين تقديرات تخطيطية.</span></p>
+          <h4><span class="en">Numbers</span><span class="ar">الأرقام</span></h4><ul class="nums"><li class="n reported"><b dir="ltr">35 → 300+</b><span class="lbl"><span class="en">Peak orders ready to ship per day</span><span class="ar">طلبات جاهزة للشحن يوميًا في الذروة</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></li><li class="n reported"><b dir="ltr">< 2%</b><span class="lbl"><span class="en">Order delays, mostly sourcing from branches outside Cairo</span><span class="ar">تأخير الطلبات، معظمه من توفير المنتجات من فروع خارج القاهرة</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></li><li class="n scenario"><b dir="ltr">3–4 days</b><span class="lbl"><span class="en">Peak duration</span><span class="ar">مدة الذروة</span></span><span class="kind"><span class="en">Planning scenario</span><span class="ar">سيناريو تخطيطي</span></span></li><li class="n scenario"><b dir="ltr">1.6</b><span class="lbl"><span class="en">Items per order</span><span class="ar">قطعة في الطلب</span></span><span class="kind"><span class="en">Planning scenario</span><span class="ar">سيناريو تخطيطي</span></span></li><li class="n scenario"><b dir="ltr">~65%</b><span class="lbl"><span class="en">Orders served from nearby-branch inventory</span><span class="ar">من الطلبات من مخزون الفرع القريب</span></span><span class="kind"><span class="en">Planning scenario</span><span class="ar">سيناريو تخطيطي</span></span></li><li class="n scenario"><b dir="ltr">~400</b><span class="lbl"><span class="en">Extra storage needed at peak (items)</span><span class="ar">تخزين إضافي مطلوب وقت الذروة (قطعة)</span></span><span class="kind"><span class="en">Planning scenario</span><span class="ar">سيناريو تخطيطي</span></span></li></ul>
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">06</span><span class="ct"><b><span class="en">Automated Returns, Refund & Exchange Management</span><span class="ar">نظام آلي لإدارة المرتجعات والاسترداد والاستبدال</span></b><span class="mono"><span class="en">Google Sheets · Data validation · SKU mapping</span><span class="ar">Google Sheets · التحقق من البيانات · ربط الـ SKU</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">Returns, refunds and exchanges needed one tracked system with correct fees, not separate lists.</span><span class="ar">المرتجعات والاسترداد والاستبدال كانت تحتاج نظامًا واحدًا متتبَّعًا بالرسوم الصحيحة بدل قوائم منفصلة.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I designed and built the system in Google Sheets.</span><span class="ar">صممت النظام وبنيته على Google Sheets.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">Return log, refund orders and exchange log.</span><span class="ar">سجل المرتجعات وأوامر الاسترداد وسجل الاستبدال.</span></li><li><span class="en">Barcode-to-SKU mapping that identifies the product automatically.</span><span class="ar">ربط الباركود بالـ SKU للتعرف على المنتج تلقائيًا.</span></li><li><span class="en">Return type classification and automatic fee calculation.</span><span class="ar">تصنيف نوع المرتجع وحساب الرسوم تلقائيًا.</span></li><li><span class="en">Validation and data protection on the sheets.</span><span class="ar">تحقق وحماية للبيانات داخل الشيتات.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Data validation</span><span class="tag">Barcode / SKU mapping</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">Fees follow the same rules every time, by region and by service.</span><span class="ar">الرسوم تُحسب بنفس القواعد كل مرة، حسب المنطقة ونوع الخدمة.</span></p>
+          <h4><span class="en">Numbers</span><span class="ar">الأرقام</span></h4><ul class="nums"><li class="n rule"><b dir="ltr">EGP 125</b><span class="lbl"><span class="en">Refund</span><span class="ar">استرداد</span></span><span class="kind"><span class="en">System rule</span><span class="ar">قاعدة في النظام</span></span></li><li class="n rule"><b dir="ltr">EGP 110</b><span class="lbl"><span class="en">Exchange, Cairo / Giza</span><span class="ar">استبدال، القاهرة / الجيزة</span></span><span class="kind"><span class="en">System rule</span><span class="ar">قاعدة في النظام</span></span></li><li class="n rule"><b dir="ltr">EGP 120</b><span class="lbl"><span class="en">Exchange, Alex / Behaira</span><span class="ar">استبدال، الإسكندرية / البحيرة</span></span><span class="kind"><span class="en">System rule</span><span class="ar">قاعدة في النظام</span></span></li><li class="n rule"><b dir="ltr">EGP 140</b><span class="lbl"><span class="en">Exchange, Delta / Canal</span><span class="ar">استبدال، الدلتا / القناة</span></span><span class="kind"><span class="en">System rule</span><span class="ar">قاعدة في النظام</span></span></li><li class="n rule"><b dir="ltr">EGP 150</b><span class="lbl"><span class="en">Exchange, near Upper Egypt</span><span class="ar">استبدال، قرب الصعيد</span></span><span class="kind"><span class="en">System rule</span><span class="ar">قاعدة في النظام</span></span></li><li class="n rule"><b dir="ltr">EGP 175</b><span class="lbl"><span class="en">Exchange, far Upper Egypt / Red Sea</span><span class="ar">استبدال، أقصى الصعيد / البحر الأحمر</span></span><span class="kind"><span class="en">System rule</span><span class="ar">قاعدة في النظام</span></span></li></ul>
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">07</span><span class="ct"><b><span class="en">NOA: End-to-End E-Commerce Brand Development</span><span class="ar">NOA: بناء علامة تجارة إلكترونية من الصفر</span></b><span class="mono"><span class="en">Entrepreneurship · WooCommerce · Digital commerce</span><span class="ar">ريادة الأعمال · WooCommerce · التجارة الرقمية</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">Build and relaunch my own e-commerce brand, from identity to site, products and marketing.</span><span class="ar">بناء وإعادة إطلاق علامتي التجارية الإلكترونية، من الهوية إلى الموقع والمنتجات والتسويق.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">Owner. I handled brand, store, marketing and creative direction.</span><span class="ar">المالك. توليت العلامة والمتجر والتسويق والتوجيه الإبداعي.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">Brand positioning and identity.</span><span class="ar">تحديد موقع العلامة وهويتها.</span></li><li><span class="en">WooCommerce store, product catalog and variations.</span><span class="ar">متجر WooCommerce وكتالوج المنتجات والمتغيرات.</span></li><li><span class="en">Pricing and promotion strategy, shipping and return policies.</span><span class="ar">استراتيجية التسعير والعروض وسياسات الشحن والاسترجاع.</span></li><li><span class="en">Meta Ads with Pixel and purchase event tracking.</span><span class="ar">إعلانات Meta مع Pixel وتتبع أحداث الشراء.</span></li><li><span class="en">Conversion-focused site improvements, product photography and creative direction.</span><span class="ar">تحسينات للموقع تركز على التحويل، وتصوير المنتجات والتوجيه الإبداعي.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">WooCommerce</span><span class="tag">Meta Ads</span><span class="tag">Meta Pixel</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">Early figures from the relaunch, reported by me and not an audited result.</span><span class="ar">أرقام مبكرة من إعادة الإطلاق، مُبلَّغ بها مني وليست نتيجة مدققة.</span></p>
+          <h4><span class="en">Numbers</span><span class="ar">الأرقام</span></h4><ul class="nums"><li class="n reported"><b dir="ltr">EGP 250/day</b><span class="lbl"><span class="en">Initial advertising budget</span><span class="ar">ميزانية الإعلانات الأولية</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></li><li class="n reported"><b dir="ltr">2</b><span class="lbl"><span class="en">Initial orders</span><span class="ar">طلبان في البداية</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></li><li class="n reported"><b dir="ltr">EGP 250 → 900</b><span class="lbl"><span class="en">Average order value observed</span><span class="ar">متوسط قيمة الطلب الملاحَظ</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></li></ul>
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">08</span><span class="ct"><b><span class="en">AI-Assisted Business Process Automation</span><span class="ar">أتمتة العمليات بمساعدة الذكاء الاصطناعي</span></b><span class="mono"><span class="en">AI · Google Sheets · Lookup logic</span><span class="ar">الذكاء الاصطناعي · Google Sheets · منطق البحث</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">Order details were copied by hand into confirmation messages, and business requirements had to be explained to developers.</span><span class="ar">بيانات الطلب كانت تُنسخ يدويًا إلى رسائل التأكيد، ومتطلبات العمل كان لا بد من شرحها للمطورين.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I used AI to analyse the process, write the rules and build the sheets.</span><span class="ar">استخدمت AI لتحليل العملية وكتابة القواعد وبناء الشيتات.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">A dynamic order confirmation sheet: enter an Order ID and it pulls the customer and products from the orders database.</span><span class="ar">شيت تأكيد طلبات ديناميكي: تدخل رقم الطلب فيسحب بيانات العميل والمنتجات من قاعدة الطلبات.</span></li><li><span class="en">Phone, city and address lookup, payment method and shipping calculation.</span><span class="ar">البحث عن الهاتف والمدينة والعنوان، وحساب طريقة الدفع والشحن.</span></li><li><span class="en">Multi-product orders and a dynamic confirmation template.</span><span class="ar">طلبات متعددة المنتجات وقالب تأكيد ديناميكي.</span></li><li><span class="en">Business requirements written as system logic and specifications for developers.</span><span class="ar">متطلبات العمل مكتوبة كمنطق نظام ومواصفات للمطورين.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">AI assistants</span><span class="tag">Google Sheets</span><span class="tag">Lookup formulas</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">One lookup by Order ID replaces manual copying of order details.</span><span class="ar">بحث واحد برقم الطلب بدل نسخ بيانات الطلب يدويًا.</span></p>
+          
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">09</span><span class="ct"><b><span class="en">Namshi Marketplace Expansion Study</span><span class="ar">دراسة التوسع على منصة Namshi</span></b><span class="mono"><span class="en">Marketplace · Fulfillment strategy · Account setup</span><span class="ar">Marketplace · استراتيجية التجهيز · إعداد الحساب</span></span></span><span class="chip"><span class="en">Study</span><span class="ar">دراسة</span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">Business challenge</span><span class="ar">التحدي</span></h4><p><span class="en">Evaluate selling through Namshi with a model close to Amazon FBA.</span><span class="ar">تقييم البيع عبر Namshi بنموذج قريب من Amazon FBA.</span></p></div>
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I led the business study of the model and its operating requirements.</span><span class="ar">قدت دراسة النموذج ومتطلبات تشغيله.</span></p></div>
+          </div>
+          <h4><span class="en">What I built</span><span class="ar">ما قمت به</span></h4>
+          <ul class="sol"><li><span class="en">Sending stock fully to Namshi and managing products from their warehouses.</span><span class="ar">إرسال البضاعة بالكامل إلى Namshi وإدارة المنتجات من مستودعاتهم.</span></li><li><span class="en">Account setup and onboarding requirements.</span><span class="ar">إعداد الحساب ومتطلبات الـ onboarding.</span></li><li><span class="en">The difference between a marketplace listing and fulfillment.</span><span class="ar">الفرق بين Marketplace Listing والتجهيز.</span></li><li><span class="en">Who manages stock and orders: seller or platform.</span><span class="ar">من يدير المخزون والطلبات: البائع أم المنصة.</span></li></ul>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">Marketplace models</span><span class="tag">Fulfillment strategy</span></div>
+          <h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4>
+          <p><span class="en">A study of the model and what it takes to run it. Not a live integration and no sales to report.</span><span class="ar">دراسة للنموذج وما يتطلبه تشغيله. ليس تكاملًا قائمًا ولا توجد مبيعات للإبلاغ عنها.</span></p>
+          
+        </div>
+      </details>
+      <details class="case">
+        <summary><span class="cn mono" dir="ltr">10</span><span class="ct"><b><span class="en">Franchise CI Manual and Company-wide SOPs</span><span class="ar">Franchise CI Manual وإجراءات التشغيل لكل الشركة</span></b><span class="mono"><span class="en">Standards · SOPs · Franchise</span><span class="ar">المعايير · إجراءات التشغيل · الفرنشايز</span></span></span><span class="chip"><span class="en">Done Aug 2025</span><span class="ar">اكتمل أغسطس 2025</span></span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="cb">
+          <div class="cols">
+            <div><h4><span class="en">My role</span><span class="ar">دوري</span></h4><p><span class="en">I wrote the Franchise CI Manual and the SOPs for the whole company, beyond the e-commerce team.</span><span class="ar">كتبت Franchise CI Manual وإجراءات التشغيل SOPs للشركة كلها، وليس فريق التجارة الإلكترونية فقط.</span></p></div>
+            <div><h4><span class="en">Business impact</span><span class="ar">الأثر</span></h4><p><span class="en">Completed in August 2025 and applied to every branch and every department.</span><span class="ar">اكتملت في أغسطس 2025 وطُبقت في كل الفروع وكل الأقسام.</span></p></div>
+          </div>
+          <h4><span class="en">Tools</span><span class="ar">الأدوات</span></h4>
+          <div class="tags"><span class="tag">SOP design</span><span class="tag">Franchise standards</span></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <div class="mono"><span class="en">AI in operations</span><span class="ar">الذكاء الاصطناعي في العمليات</span></div>
+      <h2><span class="en">AI as a working partner for designing systems</span><span class="ar">الذكاء الاصطناعي شريك عمل في تصميم الأنظمة</span></h2>
+    </div>
+    <div class="grid">
+      <div class="card"><h3><span class="en">Process design</span><span class="ar">تصميم العمليات</span></h3><p><span class="en">Analysing operational problems, writing business rules, turning requirements into workflows and listing the exceptions and errors before they happen.</span><span class="ar">تحليل المشكلات التشغيلية، وكتابة قواعد العمل، وتحويل المتطلبات إلى Workflows، وحصر الاستثناءات والأخطاء قبل حدوثها.</span></p></div>
+      <div class="card"><h3><span class="en">Spreadsheet automation</span><span class="ar">أتمتة الشيتات</span></h3><p><span class="en">Google Sheets architecture, SKU and barcode mapping, data validation and automatic calculations that run operational tracking.</span><span class="ar">بنية Google Sheets، وربط الـ SKU والباركود، والتحقق من البيانات والحسابات الآلية التي تدير التتبع التشغيلي.</span></p></div>
+      <div class="card"><h3><span class="en">Operations management</span><span class="ar">إدارة العمليات</span></h3><p><span class="en">KPI design, SOPs, workforce planning, performance monitoring and automated reporting concepts.</span><span class="ar">تصميم KPIs وإجراءات التشغيل SOPs وتخطيط العمالة ومتابعة الأداء وأفكار التقارير الآلية.</span></p></div>
+      <div class="card"><h3><span class="en">E-commerce strategy</span><span class="ar">استراتيجية التجارة الإلكترونية</span></h3><p><span class="en">Business analysis, customer journey, inventory and fulfillment strategy, pricing and promotions, marketplace research.</span><span class="ar">تحليل الأعمال، ورحلة العميل، واستراتيجية المخزون والتجهيز، والتسعير والعروض، وأبحاث الـ Marketplace.</span></p></div>
+    </div>
+    <div class="chips"><div class="n reported" style="min-width:0"><b dir="ltr">~2 hrs</b><span class="lbl"><span class="en">Saved per team member per day through automation</span><span class="ar">توفير يوميًا لكل عضو في الفريق عبر الأتمتة</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></div><div class="n reported" style="min-width:0"><b dir="ltr">−75%</b><span class="lbl"><span class="en">Operational mistakes</span><span class="ar">الأخطاء التشغيلية</span></span><span class="kind"><span class="en">Reported figure</span><span class="ar">رقم مُبلَّغ</span></span></div></div>
+    <p class="note mono" style="text-transform:none;letter-spacing:0;font-size:.85rem"><span class="en">I write system logic and specifications for developers. I am an operations leader, not a software engineer.</span><span class="ar">أكتب منطق الأنظمة والمواصفات للمطورين. أنا قائد عمليات وليس مهندس برمجيات.</span></p>
+  </section>
+
+  <section id="career">
+    <div class="sec-head">
+      <div class="mono"><span class="en">Career tracking · latest first</span><span class="ar">المسار المهني · الأحدث أولًا</span></div>
+      <h2><span class="en">From customer service to regional e-commerce</span><span class="ar">من خدمة العملاء إلى التجارة الإلكترونية الإقليمية</span></h2>
+    </div>
+    <ol class="log">
+      <li class="ev now">
+        <header><span class="chip"><span class="en">Current</span><span class="ar">الحالي</span></span><span class="mono" dir="ltr">Sep 2024 – Present · Cairo</span></header>
+        <h3><span class="en">Regional Head of E-Commerce &amp; Operations</span><span class="ar">رئيس التجارة الإلكترونية والعمليات الإقليمية</span> <span class="co">· Salam Shopping Center</span></h3>
+        <ul><li><span class="en">Run e-commerce for 2 brands across Egypt, KSA and UAE and built the regional digital commerce roadmap.</span><span class="ar">أدير التجارة الإلكترونية لعلامتين تجاريتين في مصر والسعودية والإمارات، وبنيت خارطة طريق إقليمية للتجارة الرقمية.</span></li><li><span class="en">Scaled monthly orders from 400 to 2,000+ and raised the delivery rate from 65% to 85%.</span><span class="ar">رفعت الطلبات الشهرية من 400 إلى أكثر من 2,000 وحسّنت معدل التسليم من 65% إلى 85%.</span></li><li><span class="en">Wrote the Franchise CI Manual and SOPs for the whole company, finished in August 2025 and applied to every branch and department.</span><span class="ar">كتبت Franchise CI Manual وإجراءات التشغيل SOPs للشركة كلها، وانتهيت منها في أغسطس 2025 وطُبقت في كل الفروع والأقسام.</span></li><li><span class="en">Automated operations with AI-assisted workflows, saving about 2 hours per team member per day.</span><span class="ar">أتمتة العمليات بسير عمل بمساعدة AI، بتوفير حوالي ساعتين يوميًا لكل عضو في الفريق.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">Sep 2023 – Sep 2024 · Saudi Arabia</span></header>
+        <h3><span class="en">Senior Account Manager</span><span class="ar">مدير حسابات أول</span> <span class="co">· Taager</span></h3>
+        <ul><li><span class="en">Analysed shipping companies by zone and district, and moved underperforming zones to stronger carriers.</span><span class="ar">حللت شركات الشحن على مستوى المنطقة والحي، ونقلت المناطق ضعيفة الأداء إلى شركات أقوى.</span></li><li><span class="en">Worked with stakeholders to keep on-time delivery (OFD%) and first-attempt delivery (FAD%) at benchmark.</span><span class="ar">عملت مع أصحاب المصلحة للحفاظ على معدلي التسليم في الموعد (OFD%) ومن أول محاولة (FAD%) عند المستوى المستهدف.</span></li><li><span class="en">Used Tableau and SQL to follow the order cycle every day and catch problems before delays.</span><span class="ar">استخدمت Tableau وSQL لمتابعة دورة الطلب يوميًا واكتشاف المشكلات قبل حدوث التأخير.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">Feb 2022 – Aug 2023 · Cairo</span></header>
+        <h3><span class="en">Senior Operations Lead</span><span class="ar">قائد عمليات أول</span> <span class="co">· Taager</span></h3>
+        <ul><li><span class="en">Allocated orders to shipping companies by performance to control cost, and monitored 3PL providers.</span><span class="ar">وزعت الطلبات على شركات الشحن حسب الأداء للتحكم في التكلفة، وتابعت أداء مزودي 3PL.</span></li><li><span class="en">Kept order creation accuracy at 100% by monitoring the order management team.</span><span class="ar">حافظت على دقة إنشاء الطلبات عند 100% بمتابعة فريق إدارة الطلبات.</span></li><li><span class="en">Checked stock daily and worked with warehouses to prevent duplicate orders.</span><span class="ar">راجعت المخزون يوميًا وتعاونت مع المخازن لمنع تكرار الطلبات.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">Sep 2021 – Feb 2022 · Cairo</span></header>
+        <h3><span class="en">Order Management Specialist</span><span class="ar">أخصائي إدارة الطلبات</span> <span class="co">· Taager</span></h3>
+        <ul><li><span class="en">Managed website listings and inventory updates, and supported promotional campaigns with marketing.</span><span class="ar">أدرت قوائم المنتجات على الموقع وتحديثات المخزون، ودعمت الحملات الترويجية مع التسويق.</span></li><li><span class="en">Analysed sales reports and customer behavior to forecast sales and stock needs.</span><span class="ar">حللت تقارير المبيعات وسلوك العملاء للتنبؤ بالمبيعات واحتياجات المخزون.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">May 2018 – Mar 2020 · Egypt</span></header>
+        <h3><span class="en">Senior Operations Supervisor</span><span class="ar">مشرف عمليات أول</span> <span class="co">· Al Aziz International Tours</span></h3>
+        <ul><li><span class="en">Planned and tracked system development projects so they shipped on time and within budget.</span><span class="ar">خططت وتابعت مشروعات تطوير الأنظمة لتسلم في الموعد وضمن الميزانية.</span></li><li><span class="en">Directed programmers and testers, and turned business requirements into technology solutions.</span><span class="ar">وجهت المبرمجين والمختبرين، وحولت متطلبات العمل إلى حلول تقنية.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">Aug 2017 – May 2018 · Egypt</span></header>
+        <h3><span class="en">Business Development Specialist</span><span class="ar">أخصائي تطوير الأعمال</span> <span class="co">· Al Aziz International Tours</span></h3>
+        <ul><li><span class="en">Ran marketing programs and the marketing budget, and supervised the tourism marketing team.</span><span class="ar">أدرت برامج التسويق وميزانيته، وأشرفت على فريق تسويق السياحة.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">Sep 2016 – Aug 2017 · Cairo</span></header>
+        <h3><span class="en">Operations Specialist</span><span class="ar">أخصائي عمليات</span> <span class="co">· Uni Travel</span></h3>
+        <ul><li><span class="en">Coordinated marketing and sales metrics against goals and managed customer relationships on social media.</span><span class="ar">نسقت مؤشرات التسويق والمبيعات مقابل الأهداف وأدرت علاقات العملاء على وسائل التواصل.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="mono" dir="ltr">Sep 2013 – Sep 2016 · Cairo</span></header>
+        <h3><span class="en">Operations Specialist</span><span class="ar">أخصائي عمليات</span> <span class="co">· General Petroleum Company</span></h3>
+        <ul><li><span class="en">Handled receiving, shipping, transport providers and distribution budgets.</span><span class="ar">تولّيت الاستلام والشحن ومزودي النقل وميزانيات التوزيع.</span></li><li><span class="en">Developed processes that made the supply chain more efficient and organized.</span><span class="ar">طورت عمليات جعلت سلسلة الإمداد أكثر كفاءة وتنظيمًا.</span></li></ul>
+      </li>
+      <li class="ev">
+        <header><span class="chip"><span class="en">Origin</span><span class="ar">البداية</span></span><span class="mono" dir="ltr">Jan 2012 – Aug 2013 · Cairo</span></header>
+        <h3><span class="en">Customer Service Representative</span><span class="ar">ممثل خدمة العملاء</span> <span class="co">· ECCO Outsourcing</span></h3>
+        <ul><li><span class="en">Resolved complaints across channels and managed a team of junior representatives.</span><span class="ar">حللت الشكاوى عبر قنوات متعددة وأدرت فريقًا من ممثلي خدمة العملاء المبتدئين.</span></li></ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <div class="two">
+      <div>
+        <div class="sec-head">
+          <div class="mono"><span class="en">Skills</span><span class="ar">المهارات</span></div>
+          <h2><span class="en">Tools of the trade</span><span class="ar">أدواتي</span></h2>
+        </div>
+        <div class="tags">
+          <span class="tag"><span class="en">Operations management</span><span class="ar">إدارة العمليات</span></span>
+          <span class="tag"><span class="en">Operations analysis</span><span class="ar">تحليل العمليات</span></span>
+          <span class="tag"><span class="en">Sales forecasting</span><span class="ar">التنبؤ بالمبيعات</span></span>
+          <span class="tag"><span class="en">Sales reporting</span><span class="ar">تقارير المبيعات</span></span>
+          <span class="tag"><span class="en">KPIs</span><span class="ar">مؤشرات الأداء</span></span>
+          <span class="tag"><span class="en">Last-mile logistics</span><span class="ar">لوجستيات الميل الأخير</span></span>
+          <span class="tag"><span class="en">Vendor relations</span><span class="ar">علاقات الموردين</span></span>
+          <span class="tag"><span class="en">Marketing operations</span><span class="ar">عمليات التسويق</span></span>
+          <span class="tag"><span class="en">Customer behavior analysis</span><span class="ar">تحليل سلوك العملاء</span></span>
+          <span class="tag"><span class="en">Complaint handling</span><span class="ar">معالجة الشكاوى</span></span>
+          <span class="tag"><span class="en">Project planning</span><span class="ar">تخطيط المشروعات</span></span>
+          <span class="tag"><span class="en">Product analysis</span><span class="ar">تحليل المنتجات</span></span>
+          <span class="tag"><span class="en">Omnichannel fulfillment</span><span class="ar">Omnichannel fulfillment</span></span>
+          <span class="tag"><span class="en">Inventory allocation</span><span class="ar">تخصيص المخزون</span></span>
+          <span class="tag"><span class="en">Google Sheets automation</span><span class="ar">أتمتة Google Sheets</span></span>
+          <span class="tag"><span class="en">WooCommerce</span><span class="ar">WooCommerce</span></span>
+          <span class="tag"><span class="en">Meta Ads</span><span class="ar">إعلانات Meta</span></span>
+          <span class="tag"><span class="en">SOP development</span><span class="ar">كتابة SOPs</span></span>
+          <span class="tag">Tableau</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head">
+          <div class="mono"><span class="en">Education</span><span class="ar">التعليم</span></div>
+          <h2><span class="en">Background</span><span class="ar">الخلفية</span></h2>
+        </div>
+        <div class="edu">
+          <b><span class="en">Bachelor of Commerce, Accounting</span><span class="ar">بكالوريوس تجارة، محاسبة</span></b>
+          <span>EGI · Cairo · 2016</span>
+        </div>
+        <div class="edu" style="margin-top:18px">
+          <b><span class="en">Operations coursework</span><span class="ar">دورة في العمليات</span></b>
+          <span>GPC · 2014</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:none;padding-top:24px">
+    <div class="contact">
+      <div class="mono" style="color:inherit;opacity:.75"><span class="en">Contact</span><span class="ar">تواصل</span></div>
+      <h2 style="margin-top:12px"><span class="en">Let's talk about growing your operations.</span><span class="ar">لنتحدث عن تطوير عملياتك.</span></h2>
+      <p><span class="en">Open to conversations about operations, e-commerce and logistics. Replies usually come by email or LinkedIn.</span><span class="ar">يسعدني الحديث عن العمليات والتجارة الإلكترونية واللوجستيات. التواصل يكون عبر البريد أو لينكدإن.</span></p>
+      <div class="row">
+        <a class="btn" href="https://www.linkedin.com/in/samirzeldo" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn ghost" href="mailto:samirzeldoo@gmail.com"><span class="en">Email</span><span class="ar">البريد</span></a>
+        <button class="btn ghost" id="copy" type="button"><span class="en" id="copy-en">Copy email</span><span class="ar" id="copy-ar">انسخ البريد</span></button>
+      </div>
+      <div class="email" id="email">samirzeldoo@gmail.com</div>
+    </div>
+  </section>
+
+  <footer class="mono">© 2026 Samir Muhammed · Cairo, Egypt</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l);
+    root.setAttribute('dir',l==='ar'?'rtl':'ltr');
+  }
+  setLang('en');
+  document.getElementById('lang').addEventListener('click',function(){
+    setLang(root.getAttribute('data-lang')==='en'?'ar':'en');
+  });
+  var btn=document.getElementById('copy');
+  btn.addEventListener('click',function(){
+    var text='samirzeldoo@gmail.com';
+    var done=function(){
+      document.getElementById('copy-en').textContent='Copied';
+      document.getElementById('copy-ar').textContent='تم النسخ';
+      setTimeout(function(){
+        document.getElementById('copy-en').textContent='Copy email';
+        document.getElementById('copy-ar').textContent='انسخ البريد';
+      },1800);
+    };
+    var fallback=function(){
+      var r=document.createRange();r.selectNodeContents(document.getElementById('email'));
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    };
+    try{
+      navigator.clipboard.writeText(text).then(done,fallback);
+    }catch(e){fallback();}
+  });
+})();
+</script>
+
+</body></html>
